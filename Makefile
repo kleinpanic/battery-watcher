@@ -12,7 +12,7 @@ USER_SYSTEMD ?= $(HOME)/.config/systemd/user
 
 all: $(TARGET)
 
-$(TARGET): $(SRC)
+$(TARGET): $(SRC) include/config.h
 	$(CC) $(CFLAGS) -o $@ $<
 
 clean:
