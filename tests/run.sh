@@ -120,5 +120,14 @@ if ! sh "$ROOT_DIR/tests/test_destdir.sh" >/dev/null; then
 fi
 echo "PASS"
 
+# Test 8: config values live in include/config.h, so a header edit must
+# trigger a rebuild instead of reusing a stale binary.
+echo -n "Test 8: header change rebuilds... "
+if ! sh "$ROOT_DIR/tests/test_makefile_deps.sh" >/dev/null; then
+    echo "FAIL"
+    exit 1
+fi
+echo "PASS"
+
 echo ""
 echo "=== All tests passed ==="
