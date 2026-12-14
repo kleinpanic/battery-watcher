@@ -28,4 +28,9 @@
 
 #define THRESHOLD_COUNT 4
 
+// Fuel-gauge noise band: a discharge reading only re-arms a threshold once it
+// climbs this many points back above it, so a rebound of a point or two
+// around a threshold does not re-fire that threshold's notification.
+#define THRESHOLD_HYSTERESIS 2
+
 #endif
