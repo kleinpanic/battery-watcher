@@ -102,7 +102,10 @@ void check_thresholds(int capacity, int is_discharging) {
                 thresholds[i].notified = 1;
                 notify_now = 1;
             }
-        } else {
+        } else if (capacity > thresholds[i].threshold + THRESHOLD_HYSTERESIS) {
+            // Only a reading clearly back above the threshold re-arms it;
+            // noise rebounds inside the hysteresis band must not, or one
+            // discharge cycle can fire the same threshold twice.
             thresholds[i].notified = 0;
         }
     }
