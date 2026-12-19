@@ -174,7 +174,7 @@ static void pid_file_path(char *path, size_t len) {
 // Create the directory part of a pid file path that does not exist yet.
 static void ensure_pid_dir(const char *path) {
     char dir[512];
-    char *slash = strrchr(path, '/');
+    const char *slash = strrchr(path, '/');
 
     if (!slash || slash == path)
         return;
