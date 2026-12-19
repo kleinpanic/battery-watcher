@@ -1,5 +1,6 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -O2 -I./include
+# EXTRA_CFLAGS lets CI opt into -Werror without changing the local build.
+CFLAGS = -Wall -Wextra -O2 -I./include $(EXTRA_CFLAGS)
 TARGET = battery-watcher
 SRC = src/main.c
 
