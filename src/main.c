@@ -210,13 +210,20 @@ void daemon_start(void) {
     if (pid > 0) exit(0);
     
     if (setsid() < 0) exit(1);
-    
-    freopen("/dev/null", "r", stdin);
-    freopen("/dev/null", "w", stdout);
-    freopen("/dev/null", "w", stderr);
-    
+
     umask(0);
-    chdir("/");
+
+    if (chdir("/") < 0)
+        syslog(LOG_WARNING, "chdir(/) failed: %s", strerror(errno));
+
+    // Redirect the standard streams to /dev/null; best effort, but a failure
+    // must not be silently discarded (the daemon would keep a live tty fd).
+    if (!freopen("/dev/null", "r", stdin))
+        syslog(LOG_WARNING, "reopen stdin failed: %s", strerror(errno));
+    if (!freopen("/dev/null", "w", stdout))
+        syslog(LOG_WARNING, "reopen stdout failed: %s", strerror(errno));
+    if (!freopen("/dev/null", "w", stderr))
+        syslog(LOG_WARNING, "reopen stderr failed: %s", strerror(errno));
 }
 
 void print_usage(const char *prog) {

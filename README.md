@@ -1,5 +1,7 @@
 # Battery Watcher
 
+[![Build](https://github.com/kleinpanic/battery-watcher/actions/workflows/build.yml/badge.svg)](https://github.com/kleinpanic/battery-watcher/actions/workflows/build.yml)
+
 Lightweight C daemon that monitors battery level and sends notifications at critical thresholds.
 
 ## Features
@@ -25,6 +27,17 @@ sudo make install
 Creates:
 - `/usr/local/bin/battery-watcher`
 - `/etc/systemd/system/battery-watcher.service`
+- `/etc/battery-watcher.conf.example`
+
+### User install (no sudo)
+
+```bash
+make install-user
+```
+
+Installs to `~/.local/bin/battery-watcher` and a user unit at
+`~/.config/systemd/user/battery-watcher.service` (run with
+`systemctl --user enable --now battery-watcher`).
 
 ## Configuration
 

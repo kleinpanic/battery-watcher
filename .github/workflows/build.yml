@@ -20,8 +20,8 @@ jobs:
       - name: Install build dependencies
         run: sudo apt-get update && sudo apt-get install -y gcc make
 
-      - name: Build
-        run: make
+      - name: Build (warnings are errors)
+        run: make EXTRA_CFLAGS=-Werror
 
       - name: Test
         run: make test
